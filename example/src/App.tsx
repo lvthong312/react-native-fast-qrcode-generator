@@ -1,10 +1,10 @@
-import { View, StyleSheet } from 'react-native';
-import { FastGenerateQrcodeView } from 'react-native-fast-generate-qrcode';
+import { StyleSheet, View } from 'react-native';
+import { FastQRCodeGenerator } from 'react-native-fast-generate-qrcode';
 
 export default function App() {
   return (
     <View style={styles.container}>
-      <FastGenerateQrcodeView color="#32a852" style={styles.box} />
+      <FastQRCodeGenerator value="QrCodeValue" correctionLevel="M" style={styles.box} />
     </View>
   );
 }
@@ -16,8 +16,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   box: {
-    width: 60,
-    height: 60,
-    marginVertical: 20,
+    width: 300,
+    height: 300,
   },
 });

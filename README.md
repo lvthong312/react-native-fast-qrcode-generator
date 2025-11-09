@@ -10,28 +10,39 @@ npm install react-native-fast-generate-qrcode
 ```
 
 
+<img src="./example/ex_1.png" width="500px" />
+
 ## Usage
 
 
 ```js
-import { FastGenerateQrcodeView } from "react-native-fast-generate-qrcode";
+import { StyleSheet, View } from 'react-native';
+import { FastQRCodeGenerator } from 'react-native-fast-generate-qrcode';
 
-// ...
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <FastQRCodeGenerator value="QrCodeValue" correctionLevel="M" style={styles.box} />
+    </View>
+  );
+}
 
-<FastGenerateQrcodeView color="tomato" />
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  box: {
+    width: 300,
+    height: 300,
+  },
+});
+
 ```
-
-
-## Contributing
-
-- [Development workflow](CONTRIBUTING.md#development-workflow)
-- [Sending a pull request](CONTRIBUTING.md#sending-a-pull-request)
-- [Code of conduct](CODE_OF_CONDUCT.md)
 
 ## License
 
 MIT
 
 ---
-
-Made with [create-react-native-library](https://github.com/callstack/react-native-builder-bob)

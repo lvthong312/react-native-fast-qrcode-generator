@@ -1,7 +1,8 @@
 import { codegenNativeComponent, type ViewProps } from 'react-native';
-
-interface NativeProps extends ViewProps {
-  color?: string;
+export type CorrectionLevel = 'L' | 'M' | 'Q' | 'H';
+export interface NativeProps extends ViewProps {
+  value?: string;
+  correctionLevel?: string;
 }
 
 export default codegenNativeComponent<NativeProps>('FastGenerateQrcodeView');

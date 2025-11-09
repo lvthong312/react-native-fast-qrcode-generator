@@ -6,7 +6,7 @@
 #import <react/renderer/components/FastGenerateQrcodeViewSpec/RCTComponentViewHelpers.h>
 
 #import "RCTFabricComponentsPlugins.h"
-
+#import "FastGenerateQrcode-Swift.h"
 using namespace facebook::react;
 
 @interface FastGenerateQrcodeView () <RCTFastGenerateQrcodeViewViewProtocol>
@@ -14,7 +14,7 @@ using namespace facebook::react;
 @end
 
 @implementation FastGenerateQrcodeView {
-    UIView * _view;
+  FastGenerateQRCodeImpl * _view;
 }
 
 + (ComponentDescriptorProvider)componentDescriptorProvider
@@ -28,7 +28,7 @@ using namespace facebook::react;
     static const auto defaultProps = std::make_shared<const FastGenerateQrcodeViewProps>();
     _props = defaultProps;
 
-    _view = [[UIView alloc] init];
+    _view = [[FastGenerateQRCodeImpl alloc] init];
 
     self.contentView = _view;
   }
@@ -41,11 +41,15 @@ using namespace facebook::react;
     const auto &oldViewProps = *std::static_pointer_cast<FastGenerateQrcodeViewProps const>(_props);
     const auto &newViewProps = *std::static_pointer_cast<FastGenerateQrcodeViewProps const>(props);
 
-    if (oldViewProps.color != newViewProps.color) {
-        NSString * colorToConvert = [[NSString alloc] initWithUTF8String: newViewProps.color.c_str()];
-        [_view setBackgroundColor:[self hexStringToColor:colorToConvert]];
+    if (oldViewProps.value != newViewProps.value) {
+      NSString *valueString = [[NSString alloc] initWithUTF8String:newViewProps.value.c_str()];
+         [_view setValueWithValue:(valueString)];
     }
-
+  
+    if (oldViewProps.correctionLevel != newViewProps.correctionLevel) {
+      NSString *correctionString = [[NSString alloc] initWithUTF8String:newViewProps.correctionLevel.c_str()];
+         [_view setCorrectionLevelWithValue:(correctionString)];
+    }
     [super updateProps:props oldProps:oldProps];
 }
 

@@ -30,9 +30,14 @@ class FastGenerateQrcodeViewManager : SimpleViewManager<FastGenerateQrcodeView>(
     return FastGenerateQrcodeView(context)
   }
 
+  @ReactProp(name = "value")
+  override fun setValue(view: FastGenerateQrcodeView?, value: String?) {
+    view?.setValue(value)
+  }
+
   @ReactProp(name = "color")
-  override fun setColor(view: FastGenerateQrcodeView?, color: String?) {
-    view?.setBackgroundColor(Color.parseColor(color))
+  override fun setCorrectionLevel(view: FastGenerateQrcodeView?, value: String?) {
+    view?.setCorrectionLevel(value)
   }
 
   companion object {
