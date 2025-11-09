@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { FastQRCodeGenerator } from 'react-native-fast-generate-qrcode';
+import { FastQRCodeGenerator } from 'react-native-fast-qrcode-generator';
 
 export default function App() {
   return (

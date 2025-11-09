@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-fast-generate-qrcode": ["./src/index"]
+      "react-native-fast-qrcode-generator": ["./src/index"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
